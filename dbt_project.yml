@@ -1,0 +1,90 @@
+name: investment_data_platform
+version: "1.0.0"
+config-version: 2
+profile: investment_data_platform
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests_dbt"]
+clean-targets: ["target", "dbt_packages", "logs"]
+models:
+  investment_data_platform:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+seeds:
+  investment_data_platform:
+    +quote_columns: false
+    raw_portfolios:
+      +column_types:
+        portfolio_id: varchar
+        strategy: varchar
+        opening_cash_cents: bigint
+    raw_securities:
+      +column_types:
+        security_id: varchar
+        sector: varchar
+        currency: varchar
+        opening_price_cents: bigint
+    raw_opening_positions:
+      +column_types:
+        portfolio_id: varchar
+        security_id: varchar
+        opening_qty: bigint
+    raw_trade_events:
+      +column_types:
+        trade_id: varchar
+        portfolio_id: varchar
+        security_id: varchar
+        trade_date: varchar
+        side: varchar
+        quantity: bigint
+        price_cents: bigint
+        fee_cents: bigint
+        version: bigint
+        event_type: varchar
+        event_at: varchar
+        received_at: varchar
+        event_id: varchar
+        expected_settlement_date: varchar
+        trade_day_deadline: varchar
+    raw_lifecycle_events:
+      +column_types:
+        trade_id: varchar
+        version: bigint
+        stage: varchar
+        event_at: varchar
+        received_at: varchar
+        event_id: varchar
+    raw_settlements:
+      +column_types:
+        trade_id: varchar
+        version: bigint
+        settlement_date: varchar
+        quantity: bigint
+        cash_delta_cents: bigint
+        received_at: varchar
+    raw_market_prices:
+      +column_types:
+        security_id: varchar
+        price_date: varchar
+        price_cents: bigint
+        received_at: varchar
+    raw_custodian_positions:
+      +column_types:
+        portfolio_id: varchar
+        security_id: varchar
+        as_of_date: varchar
+        shares: bigint
+        received_at: varchar
+    raw_custodian_cash:
+      +column_types:
+        portfolio_id: varchar
+        as_of_date: varchar
+        cash_cents: bigint
+        received_at: varchar
+    raw_run_context:
+      +column_types:
+        as_of_date: varchar
+        cutoff: varchar
+        manifest_sha256: varchar

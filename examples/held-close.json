@@ -1,0 +1,59 @@
+{
+  "dbt_tests": {
+    "failure": 0,
+    "pass": 21
+  },
+  "duplicate_event_retries": 119,
+  "exceptions": [
+    {
+      "control_id": "CUSTODY_CASH_BREAK",
+      "count": 1
+    },
+    {
+      "control_id": "CUSTODY_POSITION_BREAK",
+      "count": 1
+    },
+    {
+      "control_id": "LIFECYCLE_MISSING_LIFECYCLE",
+      "count": 1
+    },
+    {
+      "control_id": "PRICE_MISSING_OR_STALE",
+      "count": 12
+    },
+    {
+      "control_id": "SETTLEMENT_OVERDUE",
+      "count": 1
+    }
+  ],
+  "gate": {
+    "as_of_date": "2026-12-21",
+    "blocking_exceptions": 16,
+    "cutoff": "2026-12-22T02:00:00Z",
+    "manifest_sha256": "07c71662a70aee6e5dd355a37e04e4ccea381d7b2c623c451e525cff9c21fe11",
+    "release_status": "HELD"
+  },
+  "rows": {
+    "fct_cash": 12,
+    "fct_positions": 480,
+    "fct_trade_controls": 11744,
+    "mart_portfolio_nav": 12,
+    "mart_risk_summary": 12,
+    "mart_sector_exposure": 60,
+    "stg_trades": 11744
+  },
+  "settlement_counts": [
+    {
+      "count": 1,
+      "settlement_status": "OVERDUE"
+    },
+    {
+      "count": 3831,
+      "settlement_status": "PENDING"
+    },
+    {
+      "count": 7912,
+      "settlement_status": "SETTLED"
+    }
+  ]
+}

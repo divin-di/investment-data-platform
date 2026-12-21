@@ -1,0 +1,26 @@
+# Regulatory and operational control mapping
+
+**Scope and status:** This is a technical portfolio simulation of an SEC-registered investment adviser in New York, limited to fictional U.S. long-only equities with USD accounting. The design applies relevant public rules as control objectives, not a legal interpretation or compliance certification. Each firm's regulator, legal entity, products, clients, custody arrangement, exemptions and written supervisory procedures determine actual applicability. Reviewed December 21, 2026.
+
+| Authority / control objective | Applicable context | Implemented evidence | Not implemented / firm validation required |
+|---|---|---|---|
+| SEC Exchange Act Rules 15c6-1 and 15c6-2: shortened settlement and institutional trade processing | Standard settlement for covered broker-dealer transactions is generally T+1; rule 15c6-2 governs relevant broker-dealer processing. | Expected settlement date using a bounded business-day calendar; actual settlement feed; overdue, late and economics-break classifications. Lifecycle checks for allocations, confirmations and affirmations against trade-date end. | Exempt instruments and arrangements, market calendar and clearing cutoff validation; actual broker agreements, timeliness monitoring, operational procedures. The internal close at 9 p.m. ET is not the SEC deadline. |
+| Advisers Act Rule 204-2, including (a)(7)(iii) | SEC-registered/required-to-register advisers' books and records, including applicable allocation/confirmation/affirmation records. | Original timestamped lifecycle JSONL, file manifests, source hashes, duplicate and cutoff accounting, audit snapshots. | Full original communication content, retention scheduling by record class, legal holds, tamper-resistant archive and retrieval tests. Hashing is not WORM and local logs are not a compliant recordkeeping system. |
+| Advisers Act Rule 206(4)-7 | SEC-registered advisers' written compliance procedures, annual review, designated compliance oversight. | Control matrix, data contract, deterministic scenario replay, exception gate, evidence records, review workflow. | CCO ownership, legal review, approved policies, annual compliance reviews, documented remediation and operating-effectiveness evidence. |
+| Regulation S-P safeguards and amended incident-response obligations | Covered institutions including SEC-registered investment advisers. | Synthetic IDs only, no PII; workload identity/key-pair design; S3 encryption, public-access block, TLS policy, restricted Snowflake role and no automatic report grants. | Written incident response, customer notifications where required, service provider oversight, customer information inventory, retention and disposal procedures, access monitoring and testing. |
+| NYDFS 23 NYCRR Part 500 | **Only if** a firm is a covered entity under relevant NY Banking, Insurance or Financial Services laws; New York location alone does not make a firm covered. | Design references least privilege, encryption, audit data, secure workload roles. | Verify licensure and exemptions; covered-entity cybersecurity program, risk assessments, testing, access controls, reporting, and governance. Not asserted applicable to every asset manager. |
+| New York SHIELD Act | Organizations holding covered private information of NY residents, subject to statutory scope. | No customer private information in demo; encryption and access-control scaffolding. | Real data classification, reasonable administrative/technical/physical safeguards, breach assessment and notices where applicable. |
+| Internal investment operations controls (not universal legal requirements) | Fictional firm's end-of-day trading, accounting and risk procedures. | Trade-date vs settled positions, independent custody balances, stale quote hold, integer-cent cash, long-only and concentration controls (15% security / 40% sector of NAV), complete valuation requirement. | Approved portfolio mandates, price vendor governance, independent accounting validation, corporate actions, derivatives, FX, fees/accruals, benchmark/return methodology and sign-off. |
+
+## Primary sources
+
+- [SEC small-entity compliance guide: settlement cycle, Rules 15c6-1, 15c6-2 and 204-2](https://www.sec.gov/investment/settlement-cycle-small-entity-compliance-guide-15c6-1-15c6-2-204-2)
+- [SEC settlement-cycle FAQ on adviser records](https://www.sec.gov/exams/educationhelpguidesfaqs/t1-faq)
+- [SEC adviser compliance program questions](https://www.sec.gov/exams/adviser_compliance_questions)
+- [SEC Regulation S-P final amendments](https://www.sec.gov/rules-regulations/2024/06/s7-05-23)
+- [NYDFS Cybersecurity Resource Center](https://www.dfs.ny.gov/industry_guidance/cybersecurity)
+- [New York Attorney General SHIELD Act guidance](https://ag.ny.gov/resources/organizations/data-breach-reporting/shield-act)
+
+## Human release process
+
+The engineering gate produces either HELD or READY_FOR_REVIEW. Neither state is regulatory approval. Investment operations must review trade lifecycle exceptions, settlement and custodian breaks; fund accounting must verify valuation and cash; risk must review mandate limits. A designated approver outside the pipeline authorizes distribution under the firm's policy. No client publication or trading is performed by the code.

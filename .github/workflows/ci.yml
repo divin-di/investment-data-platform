@@ -1,0 +1,36 @@
+name: Investment close controls
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-local.txt
+      - run: pip install -r requirements-local.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Clean close and held close
+        run: |
+          python -m investment_platform.run generate --trades 12000 --out build/clean_input
+          python -m investment_platform.run generate --trades 12000 --scenario breaks --out build/breaks_input
+          python -m investment_platform.run build --landing build/clean_input --out build/clean --require-ready
+          python -m investment_platform.run build --landing build/breaks_input --out build/breaks
+          python tests/verify_demo.py build/clean build/breaks
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-close-evidence
+          path: |
+            build/*/report.json
+            build/*/ingestion.json
+            build/*/evidence_manifest.json
+            build/*/dbt-build.log
+            build/*/exceptions.csv

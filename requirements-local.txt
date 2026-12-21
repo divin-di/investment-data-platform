@@ -1,0 +1,4 @@
+# Versions exercised in the reference run; install on Python 3.12.
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+duckdb==1.5.6

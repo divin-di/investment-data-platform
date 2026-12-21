@@ -1,0 +1,61 @@
+{
+  "as_of_date": "2026-12-21",
+  "cutoff": "2026-12-22T02:00:00Z",
+  "feeds": {
+    "custodian_cash": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 12,
+      "unique_visible": 12
+    },
+    "custodian_positions": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 480,
+      "unique_visible": 480
+    },
+    "lifecycle_events": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 35232,
+      "unique_visible": 35232
+    },
+    "market_prices": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 40,
+      "unique_visible": 40
+    },
+    "opening_positions": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 480,
+      "unique_visible": 480
+    },
+    "portfolios": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 12,
+      "unique_visible": 12
+    },
+    "securities": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 40,
+      "unique_visible": 40
+    },
+    "settlements": {
+      "after_cutoff": 0,
+      "duplicate_retries": 0,
+      "input_rows": 7913,
+      "unique_visible": 7913
+    },
+    "trade_events": {
+      "after_cutoff": 0,
+      "duplicate_retries": 119,
+      "input_rows": 12789,
+      "unique_visible": 12670
+    }
+  },
+  "manifest_sha256": "054558b423730ca472c25bffcea3c4252c366ce34e30f98251ec6a113cc911eb"
+}

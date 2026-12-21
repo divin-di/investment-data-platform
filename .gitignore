@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.env
+*.pyc
+build/
+target/
+logs/
+seeds/*.csv
+!seeds/.gitkeep
+*.duckdb
+*.duckdb.wal
+.terraform/
+*.tfstate*
+*.tfvars
+.terraform.lock.hcl

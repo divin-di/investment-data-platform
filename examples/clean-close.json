@@ -1,0 +1,34 @@
+{
+  "dbt_tests": {
+    "failure": 0,
+    "pass": 21
+  },
+  "duplicate_event_retries": 119,
+  "exceptions": [],
+  "gate": {
+    "as_of_date": "2026-12-21",
+    "blocking_exceptions": 0,
+    "cutoff": "2026-12-22T02:00:00Z",
+    "manifest_sha256": "054558b423730ca472c25bffcea3c4252c366ce34e30f98251ec6a113cc911eb",
+    "release_status": "READY_FOR_REVIEW"
+  },
+  "rows": {
+    "fct_cash": 12,
+    "fct_positions": 480,
+    "fct_trade_controls": 11744,
+    "mart_portfolio_nav": 12,
+    "mart_risk_summary": 12,
+    "mart_sector_exposure": 60,
+    "stg_trades": 11744
+  },
+  "settlement_counts": [
+    {
+      "count": 3831,
+      "settlement_status": "PENDING"
+    },
+    {
+      "count": 7913,
+      "settlement_status": "SETTLED"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+investment_data_platform:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('INVESTMENT_DB_PATH', 'build/investment.duckdb') }}"
+      schema: analytics
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      role: INVESTMENT_TRANSFORM
+      database: INVESTMENT
+      warehouse: INVESTMENT_ETL_WH
+      schema: "{{ env_var('SNOWFLAKE_RUN_SCHEMA', 'SANDBOX_ANALYTICS') }}"
+      threads: 4
